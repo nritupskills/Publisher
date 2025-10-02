@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News & Announcements - NRIT Publisher</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        .top-bar {
+            background-color: white;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-container {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            padding: 10px 20px;
+            border-radius: 50px;
+            margin-right: 15px;
+        }
+
+        .logo-text {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .top-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .search-icon {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            stroke: #666;
+        }
+
+        .submit-btn {
+            background-color: #c41e3a;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #a01829;
+        }
+
+        .auth-links {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .auth-links a {
+            color: #1e3a8a;
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .auth-links a:hover {
+            color: #FDB913;
+        }
+
+        nav {
+            background-color: white;
+            padding: 0 50px;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 50px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-size: 15px;
+            padding: 20px 0;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: #c41e3a;
+        }
+
+        .breadcrumb {
+            background-color: #e8e8e8;
+            padding: 15px 50px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .breadcrumb a {
+            color: #666;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: #FDB913;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 50px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+        }
+
+        .sidebar {
+            background: white;
+            border-radius: 8px;
+            padding: 0;
+            height: fit-content;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #222;
+            padding: 25px 20px;
+            border-bottom: 3px solid #2d5f2e;
+        }
+
+        .news-list {
+            list-style: none;
+        }
+
+        .news-item {
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .news-item:last-child {
+            border-bottom: none;
+        }
+
+        .news-link {
+            display: block;
+            padding: 18px 20px;
+            text-decoration: none;
+            color: #666;
+            transition: all 0.3s;
+        }
+
+        .news-link:hover {
+            background: #f8f9fa;
+            color: #c41e3a;
+        }
+
+        .news-date {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .news-title {
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #222;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #c41e3a;
+        }
+
+        .news-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .news-card {
+            padding: 25px 0;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .news-card:last-child {
+            border-bottom: none;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #222;
+            line-height: 1.4;
+        }
+
+        .card-date {
+            font-size: 14px;
+            color: #999;
+            white-space: nowrap;
+            margin-left: 20px;
+        }
+
+        .card-content {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #666;
+        }
+
+        .highlight {
+            font-style: italic;
+            color: #444;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <a href="#" class="logo">
+            <div class="logo-container">
+                <div class="logo-text">NRIT Publisher</div>
+            </div>
+        </a>
+        <div class="top-buttons">
+            <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+            <button class="submit-btn">Submit</button>
+            <div class="auth-links">
+                <a href="#">LOGIN</a>
+                <a href="#">REGISTER</a>
+            </div>
+        </div>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('journals') }}">Academic Journals</a></li>
+            <li><a href="{{ url_for('conferences') }}">Conferences</a></li>
+            <li><a href="{{ url_for('news') }}">News & Announcements</a></li>
+            <li><a href="{{ url_for('about') }}">About</a></li>
+        </ul>
+    </nav>
+
+
+    <div class="breadcrumb">
+        <a href="#">Home</a> / News & Announcements
+    </div>
+
+    <div class="container">
+        <div class="sidebar">
+            <h2 class="sidebar-title">News & Announcements</h2>
+            <ul class="news-list">
+                <li class="news-item">
+                    <a href="#" class="news-link">
+                        <div class="news-date">29 September 2025</div>
+                        <div class="news-title">Journal of Psychology in Africa Now Indexed in APA PsycInfo</div>
+                    </a>
+                </li>
+                <li class="news-item">
+                    <a href="#" class="news-link">
+                        <div class="news-date">28 September 2025</div>
+                        <div class="news-title">International Journal of Mental Health Promotion Recognized as ANVUR Scientific Journal</div>
+                    </a>
+                </li>
+                <li class="news-item">
+                    <a href="#" class="news-link">
+                        <div class="news-date">19 September 2025</div>
+                        <div class="news-title">CJU Showcased at the 83rd MAAUA Annual Meeting</div>
+                    </a>
+                </li>
+                <li class="news-item">
+                    <a href="#" class="news-link">
+                        <div class="news-date">15 September 2025</div>
+                        <div class="news-title">Milestone for Oncologie: Now Indexed in DOAJ for Open Access Excellence</div>
+                    </a>
+                </li>
+                <li class="news-item">
+                    <a href="#" class="news-link">
+                        <div class="news-date">11 September 2025</div>
+                        <div class="news-title">Chemical Abstracts Service Databases Now Covers Six More NRIT Publisher Journals</div>
+                    </a>
+                </li>
+                <li class="news-item">
+                    <a href="#" class="news-link">
+                        <div class="news-date">15 August 2025</div>
+                        <div class="news-title">Energy Engineering 2025 Best Paper Award and Outstanding Editorial Board Member Award Selection Campaign</div>
+                    </a>
+                </li>
+                <li class="news-item">
+                    <a href="#" class="news-link">
+                        <div class="news-date">14 August 2025</div>
+                        <div class="news-title">Recruiting Early Career Editorial Board Members for Fluid Dynamics & Materials Processing</div>
+                    </a>
+                </li>
+                <li class="news-item">
+                    <a href="#" class="news-link">
+                        <div class="news-date">12 August 2025</div>
+                        <div class="news-title">NRIT Publisher Journals Featured in GoOA 2024 White List</div>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <h1 class="page-title">News & Announcements</h1>
+
+            <div class="news-content">
+                <div class="news-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Journal of Psychology in Africa Now Indexed in APA PsycInfo</h3>
+                        <span class="card-date">29 September 2025</span>
+                    </div>
+                    <p class="card-content">
+                        NRIT Publisher is proud to announce that the Journal of Psychology in Africa has been indexed in APA PsycInfo, a premier database for behavioral and social sciences research. This milestone reflects the journal's commitment to publishing high-quality research and expanding its global reach within the psychological sciences community.
+                    </p>
+                </div>
+
+                <div class="news-card">
+                    <div class="card-header">
+                        <h3 class="card-title">International Journal of Mental Health Promotion Recognized as ANVUR Scientific Journal</h3>
+                        <span class="card-date">28 September 2025</span>
+                    </div>
+                    <p class="card-content">
+                        The International Journal of Mental Health Promotion has been officially recognized as an ANVUR Scientific Journal, confirming its academic excellence and impact in the field of mental health research. This recognition enhances the journal's visibility among Italian and international researchers.
+                    </p>
+                </div>
+
+                <div class="news-card">
+                    <div class="card-header">
+                        <h3 class="card-title">CJU Showcased at the 83rd MAAUA Annual Meeting</h3>
+                        <span class="card-date">19 September 2025</span>
+                    </div>
+                    <p class="card-content">
+                        The Canadian Journal of Urology was prominently featured at the 83rd Mid-Atlantic Section of the American Urological Association Annual Meeting. The journal's presence at this prestigious event highlights its significant contributions to urological research and clinical practice.
+                    </p>
+                </div>
+
+                <div class="news-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Milestone for Oncologie: Now Indexed in DOAJ for Open Access Excellence</h3>
+                        <span class="card-date">15 September 2025</span>
+                    </div>
+                    <p class="card-content">
+                        Oncologie has achieved a significant milestone by being indexed in the Directory of Open Access Journals (DOAJ). This recognition underscores the journal's commitment to open access publishing and high-quality oncology research. DOAJ indexing enhances discoverability and reinforces our dedication to making cancer research freely available to the global scientific community.
+                    </p>
+                </div>
+
+                <div class="news-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Chemical Abstracts Service Databases Now Covers Six More NRIT Publisher Journals</h3>
+                        <span class="card-date">11 September 2025</span>
+                    </div>
+                    <p class="card-content">
+                        Six additional NRIT Publisher journals are now covered by Chemical Abstracts Service (CAS) databases, significantly enhancing their visibility in the scientific community. This inclusion provides researchers worldwide with improved access to cutting-edge research published in these journals across chemistry, engineering, and related fields.
+                    </p>
+                </div>
+
+                <div class="news-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Energy Engineering 2025 Best Paper Award and Outstanding Editorial Board Member Award Selection Campaign</h3>
+                        <span class="card-date">15 August 2025</span>
+                    </div>
+                    <p class="card-content">
+                        Energy Engineering is launching its 2025 Best Paper Award and Outstanding Editorial Board Member Award Selection Campaign. We invite nominations for exceptional research contributions and editorial service. Awards will recognize excellence in energy engineering research and dedication to advancing the field through editorial leadership. Submission deadline: November 30, 2025.
+                    </p>
+                </div>
+
+                <div class="news-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Recruiting Early Career Editorial Board Members for Fluid Dynamics & Materials Processing</h3>
+                        <span class="card-date">14 August 2025</span>
+                    </div>
+                    <p class="card-content">
+                        The journal Fluid Dynamics & Materials Processing is actively recruiting early career researchers to join its Editorial Board. This opportunity offers emerging scholars a platform to contribute to the peer review process and shape the future of research in fluid dynamics and materials processing. Interested candidates should possess a PhD and an active research profile in relevant fields.
+                    </p>
+                </div>
+
+                <div class="news-card">
+                    <div class="card-header">
+                        <h3 class="card-title">NRIT Publisher Journals Featured in GoOA 2024 White List</h3>
+                        <span class="card-date">12 August 2025</span>
+                    </div>
+                    <p class="card-content">
+                        Multiple NRIT Publisher journals have been featured in the GoOA 2024 White List, recognizing their commitment to transparent and ethical open access publishing practices. This inclusion validates our dedication to maintaining the highest standards in scholarly communication and reinforces our position as a trusted open access publisher.
+                    </p>
+                </div>
+
+                <div class="news-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Highly Cited Papers in <span class="highlight">Oncology Research</span> (2024-2025)</h3>
+                        <span class="card-date">25 July 2025</span>
+                    </div>
+                    <p class="card-content">
+                        We are pleased to highlight the most highly cited papers published in Oncology Research between 2024 and 2025. These influential articles have made significant contributions to cancer research and have been widely referenced by the scientific community. The collection showcases breakthrough studies in cancer biology, therapeutics, and clinical oncology.
+                    </p>
+                </div>
+
+                <div class="news-card">
+                    <div class="card-header">
+                        <h3 class="card-title">ICCEEE 2025 Successfully Concludes in Changchun, China</h3>
+                        <span class="card-date">25 July 2025</span>
+                    </div>
+                    <p class="card-content">
+                        The International Conference of Clean Energy and Electrical Engineering (ICCEEE 2025) concluded successfully in Changchun, China. The conference brought together leading researchers, engineers, and industry professionals to discuss the latest advances in clean energy technologies and electrical engineering. NRIT Publisher served as the technical sponsor for this prestigious event.
+                    </p>
+                </div>
+
+                <div class="news-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Steady Growth in Impact for NRIT Publisher Journals in the 2025 Journal Citation Reports</h3>
+                        <span class="card-date">18 June 2025</span>
+                    </div>
+                    <p class="card-content">
+                        NRIT Publisher is pleased to announce steady growth in citation metrics across our journal portfolio according to the 2025 Journal Citation Reports. Multiple journals have demonstrated increased impact factors and citation counts, reflecting the quality and relevance of published research. This achievement underscores our commitment to supporting impactful scholarship across diverse scientific disciplines.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

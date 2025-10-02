@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journals - NRIT Publisher</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        .top-bar {
+            background-color: white;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-container {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            padding: 10px 20px;
+            border-radius: 50px;
+            margin-right: 15px;
+        }
+
+        .logo-text {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .top-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .search-icon {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            stroke: #666;
+        }
+
+        .submit-btn {
+            background-color: #c41e3a;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #a01829;
+        }
+
+        .auth-links {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .auth-links a {
+            color: #1e3a8a;
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .auth-links a:hover {
+            color: #FDB913;
+        }
+
+        nav {
+            background-color: white;
+            padding: 0 50px;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 50px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-size: 15px;
+            padding: 20px 0;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: #c41e3a;
+        }
+
+        .journals-header {
+            background: white;
+            padding: 30px 50px;
+            margin-bottom: 30px;
+        }
+
+        .journals-title {
+            font-size: 36px;
+            font-weight: bold;
+            color: #222;
+            margin-bottom: 20px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 10px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            border: none;
+            background: #f0f0f0;
+            color: #666;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background: #c41e3a;
+            color: white;
+        }
+
+        .tab:hover:not(.active) {
+            background: #e5e5e5;
+        }
+
+        .journals-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 50px 50px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .journal-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            display: flex;
+            gap: 20px;
+            padding: 25px;
+        }
+
+        .journal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .journal-cover {
+            flex-shrink: 0;
+            width: 160px;
+            height: 220px;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .journal-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .journal-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .journal-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #222;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .journal-detail {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .journal-detail strong {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .journal-metrics {
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid #e5e5e5;
+            display: flex;
+            gap: 20px;
+        }
+
+        .metric {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .metric strong {
+            color: #FDB913;
+            font-weight: 700;
+        }
+
+        .accessibility-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #1e3a8a;
+            color: white;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            transition: all 0.3s;
+        }
+
+        .accessibility-btn:hover {
+            background: #FDB913;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 1200px) {
+            .journals-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .journals-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .journal-card {
+                flex-direction: column;
+            }
+
+            .journal-cover {
+                width: 100%;
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <a href="#" class="logo">
+            <div class="logo-container">
+                <div class="logo-text">NRIT Publisher</div>
+            </div>
+        </a>
+        <div class="top-buttons">
+            <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+            <button class="submit-btn">Submit</button>
+            <div class="auth-links">
+                <a href="#">👤 LOGIN</a>
+                <a href="#">👤 REGISTER</a>
+            </div>
+        </div>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('journals') }}">Academic Journals</a></li>
+            <li><a href="{{ url_for('conferences') }}">Conferences</a></li>
+            <li><a href="{{ url_for('news') }}">News & Announcements</a></li>
+            <li><a href="{{ url_for('about') }}">About</a></li>
+        </ul>
+    </nav>
+
+
+    <div class="journals-header">
+        <h1 class="journals-title">Journals</h1>
+        <div class="filter-tabs">
+            <button class="tab active">Active</button>
+            <button class="tab">SCI/ESCI</button>
+            <button class="tab">ESCI</button>
+            <button class="tab">PubMed</button>
+            <button class="tab">Ei</button>
+            <button class="tab">Scopus</button>
+            <button class="tab">Transferred</button>
+            <button class="tab">Ceased</button>
+        </div>
+    </div>
+
+    <div class="journals-grid">
+        <!-- Journal 1 -->
+        <div class="journal-card">
+            <div class="journal-cover">
+                <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?w=300&h=400&fit=crop" alt="BIOCELL">
+            </div>
+            <div class="journal-info">
+                <h3 class="journal-name">BIOCELL</h3>
+                <div class="journal-detail"><strong>ISSN:</strong> 0327-9545 (print)</div>
+                <div class="journal-detail"><strong>ISSN:</strong> 1667-5746 (online)</div>
+                <div class="journal-detail"><strong>Publication Frequency:</strong> Monthly</div>
+                <div class="journal-metrics">
+                    <div class="metric"><strong>Citescore:</strong> 2.0</div>
+                    <div class="metric"><strong>Impact Factor:</strong> 1.0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Journal 2 -->
+        <div class="journal-card">
+            <div class="journal-cover">
+                <img src="https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?w=300&h=400&fit=crop" alt="Congenital Heart Disease">
+            </div>
+            <div class="journal-info">
+                <h3 class="journal-name">Congenital Heart Disease</h3>
+                <div class="journal-detail"><strong>ISSN:</strong> 1747-079X (print)</div>
+                <div class="journal-detail"><strong>ISSN:</strong> 1747-0803 (online)</div>
+                <div class="journal-detail"><strong>Publication Frequency:</strong> Bi-monthly</div>
+                <div class="journal-metrics">
+                    <div class="metric"><strong>Citescore:</strong> 0.9</div>
+                    <div class="metric"><strong>Impact Factor:</strong> 1.2</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Journal 3 -->
+        <div class="journal-card">
+            <div class="journal-cover">
+                <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=300&h=400&fit=crop" alt="Canadian Journal of Urology">
+            </div>
+            <div class="journal-info">
+                <h3 class="journal-name">Canadian Journal of Urology</h3>
+                <div class="journal-detail"><strong>ISSN:</strong> 1195-9479 (print)</div>
+                <div class="journal-detail"><strong>ISSN:</strong> 1488-5581 (online)</div>
+                <div class="journal-detail"><strong>Publication Frequency:</strong> Bi-monthly</div>
+                <div class="journal-metrics">
+                    <div class="metric"><strong>Citescore:</strong> 1.8</div>
+                    <div class="metric"><strong>Impact Factor:</strong> 0.9</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Journal 4 -->
+        <div class="journal-card">
+            <div class="journal-cover">
+                <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=300&h=400&fit=crop" alt="Computers, Materials & Continua">
+            </div>
+            <div class="journal-info">
+                <h3 class="journal-name">Computers, Materials & Continua</h3>
+                <div class="journal-detail"><strong>ISSN:</strong> 1546-2218 (print)</div>
+                <div class="journal-detail"><strong>ISSN:</strong> 1546-2226 (online)</div>
+                <div class="journal-detail"><strong>Publication Frequency:</strong> Monthly</div>
+                <div class="journal-metrics">
+                    <div class="metric"><strong>Citescore:</strong> 6.1</div>
+                    <div class="metric"><strong>Impact Factor:</strong> 1.7</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Journal 5 -->
+        <div class="journal-card">
+            <div class="journal-cover">
+                <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=300&h=400&fit=crop" alt="Computer Modeling in Engineering">
+            </div>
+            <div class="journal-info">
+                <h3 class="journal-name">Computer Modeling in Engineering & Sciences</h3>
+                <div class="journal-detail"><strong>ISSN:</strong> 1526-1492 (print)</div>
+                <div class="journal-detail"><strong>ISSN:</strong> 1526-1506 (online)</div>
+                <div class="journal-detail"><strong>Publication Frequency:</strong> Monthly</div>
+                <div class="journal-metrics">
+                    <div class="metric"><strong>Citescore:</strong> 4.4</div>
+                    <div class="metric"><strong>Impact Factor:</strong> 2.5</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Journal 6 -->
+        <div class="journal-card">
+            <div class="journal-cover">
+                <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=300&h=400&fit=crop" alt="Computer Systems Science and Engineering">
+            </div>
+            <div class="journal-info">
+                <h3 class="journal-name">Computer Systems Science and Engineering</h3>
+                <div class="journal-detail"><strong>ISSN:</strong> 0267-6192 (print)</div>
+                <div class="journal-detail"><strong>Publication Frequency:</strong> Continuously</div>
+                <div class="journal-metrics">
+                    <div class="metric"><strong>Citescore:</strong> 3.2</div>
+                    <div class="metric"><strong>Impact Factor:</strong> 1.8</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Journal 7 -->
+        <div class="journal-card">
+            <div class="journal-cover">
+                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=300&h=400&fit=crop" alt="Journal of Renewable Materials">
+            </div>
+            <div class="journal-info">
+                <h3 class="journal-name">Journal of Renewable Materials</h3>
+                <div class="journal-detail"><strong>ISSN:</strong> 2164-6325 (print)</div>
+                <div class="journal-detail"><strong>ISSN:</strong> 2164-6341 (online)</div>
+                <div class="journal-detail"><strong>Publication Frequency:</strong> Monthly</div>
+                <div class="journal-metrics">
+                    <div class="metric"><strong>Citescore:</strong> 5.3</div>
+                    <div class="metric"><strong>Impact Factor:</strong> 3.1</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Journal 8 -->
+        <div class="journal-card">
+            <div class="journal-cover">
+                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=300&h=400&fit=crop" alt="Intelligent Automation & Soft Computing">
+            </div>
+            <div class="journal-info">
+                <h3 class="journal-name">Intelligent Automation & Soft Computing</h3>
+                <div class="journal-detail"><strong>ISSN:</strong> 1079-8587 (print)</div>
+                <div class="journal-detail"><strong>ISSN:</strong> 2326-005X (online)</div>
+                <div class="journal-detail"><strong>Publication Frequency:</strong> Bi-monthly</div>
+                <div class="journal-metrics">
+                    <div class="metric"><strong>Citescore:</strong> 2.7</div>
+                    <div class="metric"><strong>Impact Factor:</strong> 1.5</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Journal 9 -->
+        <div class="journal-card">
+            <div class="journal-cover">
+                <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=300&h=400&fit=crop" alt="Molecular & Cellular Biomechanics">
+            </div>
+            <div class="journal-info">
+                <h3 class="journal-name">Molecular & Cellular Biomechanics</h3>
+                <div class="journal-detail"><strong>ISSN:</strong> 1556-5297 (print)</div>
+                <div class="journal-detail"><strong>ISSN:</strong> 1556-5300 (online)</div>
+                <div class="journal-detail"><strong>Publication Frequency:</strong> Quarterly</div>
+                <div class="journal-metrics">
+                    <div class="metric"><strong>Citescore:</strong> 3.8</div>
+                    <div class="metric"><strong>Impact Factor:</strong> 2.2</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="accessibility-btn" title="Accessibility Options">♿</button>
+
+    <script>
+        // Tab functionality
+        const tabs = document.querySelectorAll('.tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                tabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

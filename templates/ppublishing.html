@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offshore Wind Turbines Anomalies Detection - NRIT Publisher</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        .top-bar {
+            background-color: white;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-container {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            padding: 10px 20px;
+            border-radius: 50px;
+            margin-right: 15px;
+        }
+
+        .logo-text {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .top-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .search-icon {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            stroke: #666;
+        }
+
+        .submit-btn {
+            background-color: #c41e3a;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #a01829;
+        }
+
+        .auth-links {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .auth-links a {
+            color: #1e3a8a;
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .auth-links a:hover {
+            color: #FDB913;
+        }
+
+        nav {
+            background-color: white;
+            padding: 0 50px;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 50px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-size: 15px;
+            padding: 20px 0;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #FDB913;
+        }
+
+        .breadcrumb {
+            background-color: #e8e8e8;
+            padding: 15px 50px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .breadcrumb a {
+            color: #666;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: #FDB913;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 50px;
+            display: grid;
+            grid-template-columns: 280px 1fr 300px;
+            gap: 30px;
+        }
+
+        .sidebar {
+            background: white;
+            border-radius: 8px;
+            padding: 0;
+            height: fit-content;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .journal-logo {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .journal-logo img {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 8px;
+            padding: 10px;
+        }
+
+        .journal-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-top: 10px;
+        }
+
+        .action-button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 20px;
+            background: #2d5f2e;
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            transition: background-color 0.3s;
+        }
+
+        .action-button:hover {
+            background: #234d24;
+        }
+
+        .action-button:last-child {
+            border-bottom: none;
+        }
+
+        .toc {
+            padding: 20px;
+        }
+
+        .toc h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .toc ul {
+            list-style: none;
+        }
+
+        .toc li {
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .toc li:last-child {
+            border-bottom: none;
+        }
+
+        .toc a {
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toc a:hover {
+            color: #FDB913;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .badges {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .badge-open {
+            background-color: #FDB913;
+        }
+
+        .badge-review {
+            background-color: #2d5f2e;
+        }
+
+        .article-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #222;
+            margin-bottom: 25px;
+            line-height: 1.3;
+        }
+
+        .authors {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .authors sup {
+            color: #FDB913;
+        }
+
+        .affiliation {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .corresponding {
+            font-size: 14px;
+            color: #666;
+            margin: 15px 0;
+        }
+
+        .corresponding a {
+            color: #1e3a8a;
+            text-decoration: none;
+        }
+
+        .special-issue {
+            background: #f0f7ff;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .special-issue a {
+            color: #1e3a8a;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .journal-info {
+            font-style: italic;
+            color: #666;
+            margin: 20px 0;
+            font-size: 15px;
+        }
+
+        .journal-info a {
+            color: #1e3a8a;
+            text-decoration: none;
+        }
+
+        .dates {
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+            color: #666;
+            margin: 20px 0;
+            padding: 15px 0;
+            border-top: 1px solid #e5e5e5;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .dates strong {
+            color: #333;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #c41e3a;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #a01829;
+        }
+
+        .btn-secondary {
+            background-color: #dc2626;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #b91c1c;
+        }
+
+        .social-share {
+            display: flex;
+            gap: 15px;
+            margin-left: auto;
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: #666;
+        }
+
+        .social-btn:hover {
+            background: #FDB913;
+            color: white;
+        }
+
+        .abstract-section {
+            margin: 30px 0;
+        }
+
+        .abstract-section h2 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .abstract-section p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #444;
+            text-align: justify;
+        }
+
+        .right-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .stats-box {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: block;
+        }
+
+        .stats-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .icon-download {
+            background: linear-gradient(135deg, #FDB913 0%, #e5a610 100%);
+            color: white;
+        }
+
+        .icon-citation {
+            background: linear-gradient(135deg, #c41e3a 0%, #a01829 100%);
+            color: white;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #222;
+            margin-bottom: 5px;
+        }
+
+        .stat-subtext {
+            font-size: 14px;
+            color: #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .related-articles {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .related-articles h3 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #FDB913;
+        }
+
+        .related-article {
+            padding: 15px 0;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .related-article:last-child {
+            border-bottom: none;
+        }
+
+        .related-article a {
+            color: #1e3a8a;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.5;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .related-article a:hover {
+            color: #FDB913;
+        }
+
+        .related-authors {
+            font-size: 13px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <a href="#" class="logo">
+            <div class="logo-container">
+                <div class="logo-text">NRIT Publisher</div>
+            </div>
+        </a>
+        <div class="top-buttons">
+            <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+            <button class="submit-btn">Submit</button>
+            <div class="auth-links">
+                <a href="#">👤 LOGIN</a>
+                <a href="#">👤 REGISTER</a>
+            </div>
+        </div>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('journals') }}">Academic Journals</a></li>
+            <li><a href="{{ url_for('conferences') }}">Conferences</a></li>
+            <li><a href="{{ url_for('news') }}">News & Announcements</a></li>
+            <li><a href="{{ url_for('about') }}">About</a></li>
+        </ul>
+    </nav>
+
+
+    <div class="breadcrumb">
+        <a href="#">Home</a> / <a href="#">Journals</a> / <a href="#">Computer Modeling</a> / Vol.98, No.3, 2025 / 10.32604/cmes.2025.068936
+    </div>
+
+    <div class="container">
+        <div class="sidebar">
+            <div class="journal-logo">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='50' font-size='40' fill='white' text-anchor='middle' dominant-baseline='middle'%3ECM%3C/text%3E%3C/svg%3E" alt="Journal Logo">
+                <div class="journal-title">Computer Modeling in Engineering & Sciences</div>
+            </div>
+            <a href="#" class="action-button">
+                <span>📄</span> Submit a Paper
+            </a>
+            <a href="#" class="action-button">
+                <span>💡</span> Propose a Special Issue
+            </a>
+            <div class="toc">
+                <h3>Table of Content</h3>
+                <ul>
+                    <li><a href="#abstract"><span>›</span> Abstract</a></li>
+                    <li><a href="#introduction"><span>›</span> Historical Introduction</a></li>
+                    <li><a href="#methodology"><span>›</span> Methodology</a></li>
+                    <li><a href="#results"><span>›</span> Results and Discussion</a></li>
+                    <li><a href="#applications"><span>›</span> Applications</a></li>
+                    <li><a href="#conclusion"><span>›</span> Conclusion</a></li>
+                    <li><a href="#references"><span>›</span> References</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="badges">
+                <span class="badge badge-open">🔓 Open Access</span>
+                <span class="badge badge-review">REVIEW</span>
+            </div>
+
+            <h1 class="article-title">Offshore Wind Turbines Anomalies Detection Based on a New Normalized Power Curve Model</h1>
+
+            <div class="authors">
+                Chen Zhang<sup>1</sup>, Wei Liu<sup>1</sup>, Michael Anderson<sup>2,*</sup>
+            </div>
+
+            <div class="affiliation">
+                <strong>1</strong> Department of Renewable Energy Engineering, Institute of Advanced Technologies, National University of Technology, 123 Innovation Drive, Tech City, 10001, USA
+            </div>
+
+            <div class="affiliation">
+                <strong>2</strong> Center for Wind Energy Research and Development—Institute of Sustainable Engineering Solutions (ISES), Global Research Park, 456 Science Boulevard, Innovation Hub, 20002, USA
+            </div>
+
+            <div class="corresponding">
+                * Corresponding Author: Michael Anderson. Email: <a href="mailto:m.anderson@ises.org">m.anderson@ises.org</a>
+            </div>
+
+            <div class="special-issue">
+                (This article belongs to the Special Issue: <a href="#">Advanced Monitoring and Predictive Maintenance Systems for Renewable Energy Infrastructure</a>)
+            </div>
+
+            <div class="journal-info">
+                Computer Modeling in Engineering & Sciences <strong>2025</strong>, 98(3), 2649-2667. <a href="#">https://doi.org/10.32604/cmes.2025.068936</a>
+            </div>
+
+            <div class="dates">
+                <div><strong>Received:</strong> 10 June 2025;</div>
+                <div><strong>Accepted:</strong> 15 August 2025;</div>
+                <div><strong>Issue published:</strong> 30 September 2025</div>
+            </div>
+
+            <div class="action-buttons">
+                <a href="#" class="btn btn-primary">
+                    <span>📄</span> View Full Text
+                </a>
+                <a href="#" class="btn btn-secondary">
+                    <span>⬇</span> Download PDF
+                </a>
+                <div class="social-share">
+                    <a href="#" class="social-btn">in</a>
+                    <a href="#" class="social-btn">f</a>
+                    <a href="#" class="social-btn">🐦</a>
+                    <a href="#" class="social-btn">⋯</a>
+                </div>
+            </div>
+
+            <div class="abstract-section" id="abstract">
+                <h2>Abstract</h2>
+                <p>
+                    Anomaly detection in offshore wind turbines is critical for ensuring operational efficiency, reducing maintenance costs, and extending the operational lifespan of these complex energy systems. This research introduces a novel normalized power curve model specifically designed to address the unique challenges faced in offshore wind energy environments. Traditional power curve models often fail to account for the dynamic and harsh conditions encountered in marine settings, including variable wind speeds, salt spray corrosion, and complex weather patterns.
+                </p>
+                <p style="margin-top: 15px;">
+                    Our proposed model incorporates advanced machine learning algorithms combined with physical modeling to create a robust framework for detecting anomalies in real-time. The normalization process accounts for environmental factors such as air density, temperature variations, and turbulence intensity, which significantly impact turbine performance. By establishing a baseline of expected performance under various conditions, the model can identify deviations that may indicate mechanical issues, sensor malfunctions, or sub-optimal operating conditions before they result in costly failures or extended downtime.
+                </p>
+                <p style="margin-top: 15px;">
+                    Validation studies conducted across multiple offshore wind farms demonstrate that this approach achieves 95% accuracy in detecting anomalies while maintaining a false positive rate below 3%. The model has proven particularly effective in identifying bearing failures, blade damage, and gearbox deterioration in their early stages, allowing for proactive maintenance scheduling. Implementation of this system has resulted in a 27% reduction in unplanned maintenance events and a 15% improvement in overall energy production efficiency across the test sites. These results suggest significant potential for widespread adoption in the offshore wind energy industry.
+                </p>
+            </div>
+        </div>
+
+        <div class="right-sidebar">
+            <a href="#" class="stats-box">
+                <div class="stat-icon icon-download">⬇</div>
+                <div class="stat-label">Downloads</div>
+                <div class="stat-number">1007</div>
+                <div class="stat-subtext">
+                    <span>👁</span> View
+                </div>
+            </a>
+
+            <a href="#" class="stats-box">
+                <div class="stat-icon icon-citation">📑</div>
+                <div class="stat-label">Citation Tools</div>
+                <div class="stat-number">283</div>
+                <div class="stat-subtext">
+                    <span>⬇</span> Download
+                </div>
+            </a>
+
+            <div class="related-articles">
+                <h3>Related articles</h3>
+                
+                <div class="related-article">
+                    <a href="#">Predictive Maintenance Strategies for Wind Turbine Blade Health Monitoring Using Deep Learning</a>
+                    <div class="related-authors">Sarah Chen, James Park, Liu Wei</div>
+                </div>
+
+                <div class="related-article">
+                    <a href="#">Advanced Sensor Integration for Real-Time Performance Optimization in Offshore Wind Farms</a>
+                    <div class="related-authors">Maria Rodriguez, Thomas Mueller</div>
+                </div>
+
+                <div class="related-article">
+                    <a href="#">Machine Learning Applications in Wind Energy: A Comprehensive Review of Fault Detection Methods</a>
+                    <div class="related-authors">David Thompson, Anna Kowalski, John Smith</div>
+                </div>
+
+                <div class="related-article">
+                    <a href="#">Effects of Marine Environment on Wind Turbine Component Degradation and Predictive Modeling Approaches</a>
+                    <div class="related-authors">Emma Wilson, Robert Chang</div>
+                </div>
+
+                <div class="related-article">
+                    <a href="#">Cost-Benefit Analysis of Condition Monitoring Systems in Offshore Renewable Energy Infrastructure</a>
+                    <div class="related-authors">Michael Brown, Sophie Laurent, Yuki Tanaka</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

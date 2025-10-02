@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - NRIT Publisher</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        .top-bar {
+            background-color: white;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-container {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            padding: 10px 20px;
+            border-radius: 50px;
+            margin-right: 15px;
+        }
+
+        .logo-text {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .top-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .search-icon {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            stroke: #666;
+        }
+
+        .submit-btn {
+            background-color: #c41e3a;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #a01829;
+        }
+
+        .auth-links {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .auth-links a {
+            color: #1e3a8a;
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .auth-links a:hover {
+            color: #FDB913;
+        }
+
+        nav {
+            background-color: white;
+            padding: 0 50px;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 50px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-size: 15px;
+            padding: 20px 0;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: #c41e3a;
+        }
+
+        .breadcrumb {
+            background-color: #e8e8e8;
+            padding: 15px 50px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .breadcrumb a {
+            color: #666;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: #FDB913;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 50px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+        }
+
+        .sidebar {
+            background: white;
+            border-radius: 8px;
+            padding: 0;
+            height: fit-content;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #222;
+            padding: 25px 20px;
+            border-bottom: 3px solid #2d5f2e;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .menu-item {
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 20px;
+            color: #666;
+            text-decoration: none;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .menu-link:hover,
+        .menu-link.active {
+            background: #f8f9fa;
+            color: #c41e3a;
+        }
+
+        .submenu {
+            list-style: none;
+            background: #f8f9fa;
+        }
+
+        .submenu-item {
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .submenu-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px 12px 45px;
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .submenu-link:hover {
+            color: #c41e3a;
+            background: #fff;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #222;
+            margin-bottom: 20px;
+        }
+
+        .section-content {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #444;
+            text-align: justify;
+            margin-bottom: 30px;
+        }
+
+        .section-content a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .section-content a:hover {
+            text-decoration: underline;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            font-weight: bold;
+            color: #222;
+            margin: 30px 0 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <a href="#" class="logo">
+            <div class="logo-container">
+                <div class="logo-text">NRIT Publisher</div>
+            </div>
+        </a>
+        <div class="top-buttons">
+            <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+            <button class="submit-btn">Submit</button>
+            <div class="auth-links">
+                <a href="#">👤 LOGIN</a>
+                <a href="#">👤 REGISTER</a>
+            </div>
+        </div>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('journals') }}">Academic Journals</a></li>
+            <li><a href="{{ url_for('conferences') }}">Conferences</a></li>
+            <li><a href="{{ url_for('news') }}">News & Announcements</a></li>
+            <li><a href="{{ url_for('about') }}">About</a></li>
+        </ul>
+    </nav>
+
+
+
+    <div class="breadcrumb">
+        <a href="#">Home</a> / About
+    </div>
+
+    <div class="container">
+        <div class="sidebar">
+            <h2 class="sidebar-title">About</h2>
+            <ul class="sidebar-menu">
+                <li class="menu-item">
+                    <a href="#" class="menu-link active">
+                        <span>›</span> Overview
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link">
+                        <span>›</span> Open Access
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link">
+                        <span>›</span> NRIT Publication Ethics Statement
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link">
+                        <span>›</span> License
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link">
+                        <span>›</span> Article Processing Charges (APC)
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link">
+                        <span>›</span> Archiving & Repository Policy
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link">
+                        <span>›</span> Memberships and Partnerships
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link">
+                        <span>›</span> Management Team
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link">
+                        <span>›</span> Contact
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link">
+                        <span>›</span> Careers
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <h2 class="section-title">Overview</h2>
+            <p class="section-content">
+                NRIT Publisher is a leading academic publisher dedicated to advancing Open Access journals across core disciplines such as science, technology, engineering, medicine, and social sciences. Founded in 2010, NRIT has upheld rigorous publishing standards, building strong collaborations with scholars, researchers, and academic institutions worldwide. Currently, NRIT publishes 45 fully peer-reviewed Open Access online journals, offering global access to cutting-edge research. In addition to journals, NRIT's portfolio includes academic books, monographs, and conference proceedings.
+            </p>
+
+            <p class="section-content">
+                As a proud member of <a href="#">Committee on Publication Ethics (COPE)</a>, <a href="#">Society for Scholarly Publishing (SSP)</a>, <a href="#">Association of Learned and Professional Society Publishers (ALPSP)</a>, <a href="#">Council of Science Editors (CSE)</a>, and <a href="#">International Association of Scientific, Technical and Medical Publishers (STM)</a>, NRIT continuously works to support open science while upholding the highest standards of research integrity.
+            </p>
+
+            <h3 class="section-subtitle">Open Access</h3>
+            <p class="section-content">
+                Journals published by NRIT are fully open access; research articles, reviews or any other content on this platform are available to everyone free-of-charge. To be able to provide open access journals, we finance publication through article processing charges (APC). The APC of each journal is given on journal webpages; these are usually covered by the authors' institutes or research funding bodies. Read more about our <a href="#">Open Access Policy</a>.
+            </p>
+
+            <h3 class="section-subtitle">NRIT Publication Ethics Statement</h3>
+            <p class="section-content">
+                As a member of the <a href="#">Committee on Publication Ethics (COPE)</a>, NRIT is committed to maintaining the highest ethical standards in scholarly publishing. NRIT takes the responsibility to enforce a rigorous peer-review together with strict ethical policies and standards to ensure adding the highest quality scientific works to the field of scholarly publication. NRIT takes such publishing ethics issues very seriously on every level. Our staff are trained to identify and report any irregularities. Our editors proceed with a zero tolerance policy for ethical violations, including plagiarism, data falsification and authorship misconduct. To confirm the originality of all submitted manuscripts, we use <a href="#">iThenticate</a> for similarity checks against prior publications. More details on our ethical policies can be found <a href="#">here</a>.
+            </p>
+
+            <h3 class="section-subtitle">License</h3>
+            <p class="section-content">
+                All articles published by NRIT are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0). This means that anyone is free to share, copy, and redistribute the material in any medium or format, and adapt, remix, transform, and build upon the material for any purpose, even commercially, as long as appropriate credit is given to the original author(s) and the source, a link to the Creative Commons license is provided, and it is indicated if changes were made.
+            </p>
+
+            <h3 class="section-subtitle">Our Mission</h3>
+            <p class="section-content">
+                NRIT Publisher is committed to advancing knowledge and promoting the free exchange of scientific and scholarly information. Our mission is to provide a platform for researchers worldwide to share their discoveries and innovations, facilitating collaboration and progress across all fields of study. We believe in the power of open access to democratize knowledge and accelerate scientific advancement for the benefit of society.
+            </p>
+
+            <h3 class="section-subtitle">Our Vision</h3>
+            <p class="section-content">
+                We envision a world where research and knowledge are freely accessible to all, breaking down barriers to information and fostering global collaboration. Through our commitment to excellence in publishing, ethical practices, and innovative technologies, we strive to be a trusted partner for researchers and institutions worldwide, supporting the advancement of science and scholarship for future generations.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

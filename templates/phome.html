@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NRIT Publisher - Open Access Journals</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        .top-bar {
+            background-color: white;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-container {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            padding: 10px 20px;
+            border-radius: 50px;
+            margin-right: 15px;
+        }
+
+        .logo-text {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .top-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .search-icon {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            background-color: #FDB913;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #e5a610;
+        }
+
+        .auth-links {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .auth-links a {
+            color: #1e3a8a;
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .auth-links a:hover {
+            color: #FDB913;
+        }
+
+        nav {
+            background-color: white;
+            padding: 0 50px;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 50px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-size: 15px;
+            padding: 20px 0;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #FDB913;
+        }
+
+        .articles-grid {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 50px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .article-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .article-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .article-content {
+            padding: 20px;
+        }
+
+        .journal-name {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .article-badge {
+            display: inline-block;
+            background-color: #2d5f2e;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .review-badge {
+            background-color: #1e3a8a;
+        }
+
+        .article-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #222;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .article-excerpt {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .read-more {
+            color: #c41e3a;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .read-more:hover {
+            color: #FDB913;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="logo">
+            <div class="logo-container">
+                <div class="logo-text">NRIT Publisher</div>
+            </div>
+            <div class="tagline">Publisher of Open Access Journals</div>
+        </div>
+        <div class="top-buttons">
+            <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+            <button class="submit-btn">Submit</button>
+            <div class="auth-links">
+                <a href="{{ url_for('login') }}">👤 LOGIN</a>
+                <a href="{{ url_for('register') }}">👤 REGISTER</a>
+            </div>
+        </div>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('journals') }}">Academic Journals</a></li>
+            <li><a href="{{ url_for('conferences') }}">Conferences</a></li>
+            <li><a href="{{ url_for('news') }}">News & Announcements</a></li>
+            <li><a href="{{ url_for('about') }}">About</a></li>
+        </ul>
+    </nav>
+
+        <div class="articles-grid">
+        <div class="article-card">
+            <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=400&h=250&fit=crop" alt="Wind Turbines" class="article-image">
+            <div class="article-content">
+                <div class="journal-name">Computer Modeling in Engineering & Sciences</div>
+                <span class="article-badge">ARTICLE</span>
+                <h3 class="article-title">Offshore Wind Turbines Anomalies Detection Based on a New Normalized Power...</h3>
+                <p class="article-excerpt">Anomaly detection in wind turbines involves emphasizing its ability to improve operational efficiency, reduce maintenance costs, extend their lifespan,...</p>
+                <a href="#" class="read-more">Read more →</a>
+            </div>
+        </div>
+
+        <div class="article-card">
+            <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=400&h=250&fit=crop" alt="Engineering" class="article-image">
+            <div class="article-content">
+                <div class="journal-name">Computer Modeling in Engineering & Sciences</div>
+                <span class="article-badge">ARTICLE</span>
+                <h3 class="article-title">Deployable and Accurate Time Series Prediction Model for Earth-Retaining Wall...</h3>
+                <p class="article-excerpt">Excavation-induced deformations of earth-retaining walls (ERWs) can critically affect the safety of surrounding structures, highlighting the need for...</p>
+                <a href="#" class="read-more">Read more →</a>
+            </div>
+        </div>
+
+        <div class="article-card">
+            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=400&h=250&fit=crop" alt="Technology" class="article-image">
+            <div class="article-content">
+                <div class="journal-name">Computers, Materials & Continua</div>
+                <span class="article-badge">ARTICLE</span>
+                <h3 class="article-title">Adversarial Perturbation for Sensor Data Anonymization: Balancing Privacy and Utility</h3>
+                <p class="article-excerpt">Recent advances in wearable devices have enabled large-scale collection of sensor data across healthcare, sports, and other domains but this has also...</p>
+                <a href="#" class="read-more">Read more →</a>
+            </div>
+        </div>
+
+        <div class="article-card">
+            <img src="https://images.unsplash.com/photo-1639322537228-f710d846310a?w=400&h=250&fit=crop" alt="AI Network" class="article-image">
+            <div class="article-content">
+                <div class="journal-name">Computers, Materials & Continua</div>
+                <span class="article-badge">ARTICLE</span>
+                <h3 class="article-title">Dual-Perspective Evaluation of Knowledge Graphs for Graph-to-Text Generation</h3>
+                <p class="article-excerpt">Data curation is vital for selecting effective demonstration examples in graph-to-text generation. However, evaluating the quality of Knowledge Graphs...</p>
+                <a href="#" class="read-more">Read more →</a>
+            </div>
+        </div>
+
+        <div class="article-card">
+            <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=400&h=250&fit=crop" alt="AI Diagram" class="article-image">
+            <div class="article-content">
+                <div class="journal-name">Computer Modeling in Engineering & Sciences</div>
+                <span class="article-badge review-badge">REVIEW</span>
+                <h3 class="article-title">Artificial Intelligence-Driven Vehicle Fault Diagnosis to Revolutionize Automotive...</h3>
+                <p class="article-excerpt">The automotive industry is undergoing a paradigm shift with the integration of artificial intelligence into vehicle fault diagnosis systems...</p>
+                <a href="#" class="read-more">Read more →</a>
+            </div>
+        </div>
+
+        <div class="article-card">
+            <img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?w=400&h=250&fit=crop" alt="Structure" class="article-image">
+            <div class="article-content">
+                <div class="journal-name">Computer Modeling in Engineering & Sciences</div>
+                <span class="article-badge">ARTICLE</span>
+                <h3 class="article-title">Three-Dimensional Multiferroic Structures under Time-Harmonic Loading</h3>
+                <p class="article-excerpt">This study investigates the dynamic response of three-dimensional multiferroic structures subjected to time-harmonic mechanical and electromagnetic...</p>
+                <a href="#" class="read-more">Read more →</a>
+            </div>
+        </div>
+
+        <div class="article-card">
+            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&h=250&fit=crop" alt="DNA" class="article-image">
+            <div class="article-content">
+                <div class="journal-name">Computer Modeling in Engineering & Sciences</div>
+                <span class="article-badge review-badge">REVIEW</span>
+                <h3 class="article-title">An Investigation on Open-RAN Specifications: Use Cases, Security Threats,...</h3>
+                <p class="article-excerpt">The evolution of mobile networks towards Open Radio Access Network (Open-RAN) architecture represents a paradigm shift in telecommunications...</p>
+                <a href="#" class="read-more">Read more →</a>
+            </div>
+        </div>
+
+        <div class="article-card">
+            <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&h=250&fit=crop" alt="Writing" class="article-image">
+            <div class="article-content">
+                <div class="journal-name">Computer Modeling in Engineering & Sciences</div>
+                <span class="article-badge review-badge">REVIEW</span>
+                <h3 class="article-title">Unlocking the Potential: A Comprehensive Systematic Review of ChatGPT in Natur...</h3>
+                <p class="article-excerpt">The emergence of large language models has revolutionized natural language processing applications. This comprehensive review examines the capabilities...</p>
+                <a href="#" class="read-more">Read more →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-arrows">
+        <div class="arrow">‹</div>
+        <div class="arrow">›</div>
+    </div>
+</body>
+</html>

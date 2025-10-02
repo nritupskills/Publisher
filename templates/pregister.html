@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - NRIT Publisher</title>
+    <style>
+        /* same CSS as login.html so design stays consistent */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; background-color: #e8f4f8; min-height: 100vh; display: flex; flex-direction: column; }
+        .header { position: absolute; top: 30px; right: 50px; z-index: 10; }
+        .logo { display: flex; align-items: center; gap: 15px; }
+        .logo-icon { width: 60px; height: 60px; background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 28px; font-weight: bold; }
+        .logo-text { display: flex; flex-direction: column; }
+        .logo-title { font-size: 20px; font-weight: bold; color: #1e3a8a; letter-spacing: 0.5px; }
+        .logo-subtitle { font-size: 14px; color: #3b82f6; font-weight: 600; }
+        .container { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+        .left-section { background: linear-gradient(135deg, #e8f4f8 0%, #d1e7f0 100%); padding: 80px 60px; display: flex; flex-direction: column; justify-content: center; }
+        .brand-content { max-width: 600px; margin: 0 auto; }
+        .brand-title { font-size: 48px; font-weight: bold; color: #2563eb; margin-bottom: 30px; line-height: 1.2; }
+        .brand-tagline, .brand-subtitle { font-size: 28px; color: #334155; margin-bottom: 15px; font-weight: 600; }
+        .right-section { background: white; padding: 80px 60px; display: flex; align-items: center; justify-content: center; }
+        .auth-container { width: 100%; max-width: 450px; }
+        .auth-header { margin-bottom: 40px; }
+        .auth-title { font-size: 32px; font-weight: 600; color: #2563eb; margin-bottom: 10px; }
+        .form-group { margin-bottom: 25px; }
+        .form-label { display: block; font-size: 15px; font-weight: 500; color: #64748b; margin-bottom: 8px; }
+        .form-input { width: 100%; padding: 14px 16px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; background-color: white; }
+        .form-input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+        .password-container { position: relative; }
+        .toggle-password { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #2563eb; font-size: 20px; }
+        .sign-in-btn { width: 100%; padding: 16px; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s; text-transform: uppercase; }
+        .sign-in-btn:hover { background: #1d4ed8; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3); }
+        .auth-links { display: flex; justify-content: space-between; margin-top: 20px; font-size: 14px; }
+        .auth-link { color: #2563eb; text-decoration: none; font-weight: 500; }
+        .auth-link:hover { color: #FDB913; text-decoration: underline; }
+        .checkbox-label { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: #64748b; cursor: pointer; line-height: 1.5; }
+        .checkbox-label input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; accent-color: #2563eb; margin-top: 2px; }
+        .checkbox-label a { color: #2563eb; text-decoration: none; font-weight: 600; }
+        .browser-note { margin-top: 30px; font-size: 13px; color: #64748b; text-align: center; line-height: 1.6; }
+        .browser-note a { color: #2563eb; text-decoration: none; font-weight: 600; }
+        .browser-note a:hover { text-decoration: underline; }
+        @media (max-width: 1024px) { .container { grid-template-columns: 1fr; } .left-section { display: none; } .header { position: static; padding: 30px; display: flex; justify-content: center; } }
+        .name-group { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <div class="logo-icon">NR</div>
+            <div class="logo-text">
+                <div class="logo-title">NRIT PUBLISHER</div>
+                <div class="logo-subtitle">JOURNAL SYSTEM</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="left-section">
+            <div class="brand-content">
+                <h1 class="brand-title">NRIT PUBLISHER</h1>
+                <h2 class="brand-tagline">PUBLISH SMARTER</h2>
+                <h2 class="brand-subtitle">PUBLISH WITH INTEGRITY</h2>
+            </div>
+        </div>
+
+        <div class="right-section">
+            <div class="auth-container">
+                <form method="POST" action="{{ url_for('register') }}">
+                    <div class="auth-header">
+                        <h2 class="auth-title">Create Your Account</h2>
+                    </div>
+
+                    <div class="name-group">
+                        <div class="form-group">
+                            <label class="form-label">First Name</label>
+                            <input type="text" name="first_name" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" name="last_name" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="email" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Institution/Organization</label>
+                        <input type="text" name="institution" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <div class="password-container">
+                            <input type="password" name="password" id="registerPassword" class="form-input" required>
+                            <span class="toggle-password" onclick="togglePassword('registerPassword', this)">👁️</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Confirm Password</label>
+                        <div class="password-container">
+                            <input type="password" name="confirm_password" id="confirmPassword" class="form-input" required>
+                            <span class="toggle-password" onclick="togglePassword('confirmPassword', this)">👁️</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" required>
+                            <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="sign-in-btn">Create Account</button>
+
+                    <div class="auth-links">
+                        <a href="{{ url_for('login') }}" class="auth-link">Already have an account? Sign In</a>
+                        <a href="#" class="auth-link">Download manual</a>
+                    </div>
+
+                    <div class="browser-note">
+                        It is recommended to use the latest version of <a href="#">Chrome</a> and set resolution to <a href="#">1280 x 1024</a> or higher.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword(inputId, icon) {
+            const input = document.getElementById(inputId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.textContent = '🙈';
+            } else {
+                input.type = 'password';
+                icon.textContent = '👁️';
+            }
+        }
+    </script>
+</body>
+</html>
